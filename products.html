@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WebiNet - Products</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background-color: #f4f4f4; color: #333; }
+
+    header {
+      background-color: #38bdf8;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo svg { width: 45px; height: 45px; }
+    .logo-name { font-size: 26px; font-weight: bold; color: white; letter-spacing: 1px; }
+    .logo-name span { color: #0c2d48; }
+    nav a {
+      color: white; text-decoration: none; margin-left: 20px;
+      font-size: 15px; font-weight: bold;
+    }
+    nav a:hover { text-decoration: underline; }
+    nav a.active { border-bottom: 2px solid white; }
+
+    .page-title {
+      background-color: #0ea5e9;
+      color: white;
+      text-align: center;
+      padding: 35px 20px;
+    }
+    .page-title h1 { font-size: 30px; }
+
+    /* Category tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      padding: 25px 20px 10px;
+      background: white;
+      border-bottom: 2px solid #c8e8f7;
+    }
+    .tab-btn {
+      background: #f0faff;
+      border: 1px solid #c8e8f7;
+      border-radius: 6px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #0c2d48;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      background-color: #0ea5e9;
+      color: white;
+      border-color: #0ea5e9;
+    }
+
+    /* Product sections */
+    .category-section { display: none; padding: 30px 40px; }
+    .category-section.active { display: block; }
+
+    .category-section h2 {
+      font-size: 22px;
+      color: #0c2d48;
+      margin-bottom: 20px;
+      border-left: 4px solid #38bdf8;
+      padding-left: 10px;
+    }
+
+    .product-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .product-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 180px;
+      overflow: hidden;
+    }
+    .product-card .img {
+      background-color: #e0f5ff;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+    }
+    .product-card .info { padding: 10px; }
+    .product-card h4 { font-size: 13px; color: #0c2d48; margin-bottom: 4px; }
+    .product-card .price { font-size: 14px; font-weight: bold; color: #0ea5e9; }
+    .product-card .buy {
+      display: block;
+      margin-top: 8px;
+      background: #38bdf8;
+      color: white;
+      text-align: center;
+      padding: 7px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 5px;
+    }
+    .product-card .buy:hover { background: #0ea5e9; }
+
+    footer {
+      background-color: #0c2d48; color: #aad4e8;
+      text-align: center; padding: 20px; font-size: 13px;
+      margin-top: 40px;
+    }
+    footer span { color: #38bdf8; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="logo" href="index.html">
+      <svg viewBox="0 0 45 45" xmlns="http://www.w3.org/2000/svg">
+        <rect width="45" height="45" rx="10" fill="white"/>
+        <circle cx="22" cy="24" r="4" fill="#0ea5e9"/>
+        <path d="M13 24 Q13 14 22 14 Q31 14 31 24" fill="none" stroke="#0ea5e9" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M8 24 Q8 9 22 9 Q36 9 36 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+        <line x1="22" y1="28" x2="22" y2="35" stroke="#0c2d48" stroke-width="2.5" stroke-linecap="round"/>
+        <line x1="16" y1="35" x2="28" y2="35" stroke="#0c2d48" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div class="logo-name">Webi<span>Net</span></div>
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="products.html" class="active">Products</a>
+    </nav>
+  </header>
+
+  <div class="page-title">
+    <h1>Our Products</h1>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showCategory('phones')">📱 Mobile Phones</button>
+    <button class="tab-btn" onclick="showCategory('laptops')">💻 Laptops</button>
+    <button class="tab-btn" onclick="showCategory('tablets')">📟 Tablets</button>
+    <button class="tab-btn" onclick="showCategory('appliances')">🏠 Home Appliances</button>
+    <button class="tab-btn" onclick="showCategory('educational')">🎓 Educational Devices</button>
+    <button class="tab-btn" onclick="showCategory('accessories')">🔌 Accessories</button>
+  </div>
+
+  <!-- PHONES - 50 items -->
+  <div class="category-section active" id="phones">
+    <h2>📱 Mobile Phones</h2>
+    <div class="product-grid">
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Samsung Galaxy S24 Ultra</h4><div class="price">$1,299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Samsung Galaxy S24+</h4><div class="price">$999</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Samsung Galaxy S24</h4><div class="price">$799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Samsung Galaxy A55</h4><div class="price">$449</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Samsung Galaxy A35</h4><div class="price">$349</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Samsung Galaxy A15</h4><div class="price">$199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Samsung Galaxy Z Fold 5</h4><div class="price">$1,799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Samsung Galaxy Z Flip 5</h4><div class="price">$999</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>iPhone 15 Pro Max</h4><div class="price">$1,199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>iPhone 15 Pro</h4><div class="price">$999</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>iPhone 15</h4><div class="price">$799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>iPhone 15 Plus</h4><div class="price">$899</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>iPhone 14</h4><div class="price">$699</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>iPhone SE (3rd Gen)</h4><div class="price">$429</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Google Pixel 8 Pro</h4><div class="price">$999</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Google Pixel 8</h4><div class="price">$699</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Google Pixel 7a</h4><div class="price">$499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>OnePlus 12</h4><div class="price">$799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>OnePlus 12R</h4><div class="price">$499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>OnePlus Nord 3</h4><div class="price">$399</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Xiaomi 14 Pro</h4><div class="price">$899</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Xiaomi 14</h4><div class="price">$699</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Xiaomi Redmi Note 13 Pro</h4><div class="price">$349</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Xiaomi Redmi Note 13</h4><div class="price">$249</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Xiaomi Redmi 13C</h4><div class="price">$149</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Oppo Find X7 Ultra</h4><div class="price">$1,099</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Oppo Reno 11 Pro</h4><div class="price">$599</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Oppo A79</h4><div class="price">$279</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Vivo X100 Pro</h4><div class="price">$999</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Vivo V29 Pro</h4><div class="price">$499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Vivo Y100</h4><div class="price">$229</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Huawei Pura 70 Pro</h4><div class="price">$899</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Huawei Nova 12</h4><div class="price">$549</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Huawei Y90</h4><div class="price">$199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Sony Xperia 1 VI</h4><div class="price">$1,299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Sony Xperia 5 V</h4><div class="price">$899</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Sony Xperia 10 VI</h4><div class="price">$549</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Nokia G42</h4><div class="price">$199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Nokia XR21</h4><div class="price">$499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Motorola Edge 50 Pro</h4><div class="price">$599</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Motorola Moto G84</h4><div class="price">$299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Motorola Moto G54</h4><div class="price">$199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Realme GT 5 Pro</h4><div class="price">$649</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Realme 12 Pro+</h4><div class="price">$399</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Realme Narzo 60</h4><div class="price">$229</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Infinix Zero 30</h4><div class="price">$249</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Infinix Hot 40 Pro</h4><div class="price">$149</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Tecno Camon 30 Pro</h4><div class="price">$299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Itel S24</h4><div class="price">$99</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Asus Zenfone 10</h4><div class="price">$699</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+    </div>
+  </div>
+
+  <!-- LAPTOPS - 20 items -->
+  <div class="category-section" id="laptops">
+    <h2>💻 Laptops</h2>
+    <div class="product-grid">
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Apple MacBook Pro 14" M3</h4><div class="price">$1,599</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Apple MacBook Air 15" M2</h4><div class="price">$1,299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Apple MacBook Air 13" M2</h4><div class="price">$1,099</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Dell XPS 15</h4><div class="price">$1,499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Dell XPS 13</h4><div class="price">$1,199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Dell Inspiron 15</h4><div class="price">$649</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>HP Spectre x360 14</h4><div class="price">$1,399</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>HP Envy 16</h4><div class="price">$1,099</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>HP Pavilion 15</h4><div class="price">$549</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Lenovo ThinkPad X1 Carbon</h4><div class="price">$1,499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Lenovo IdeaPad 5</h4><div class="price">$649</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Lenovo Yoga 7i</h4><div class="price">$899</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Asus ZenBook 14 OLED</h4><div class="price">$999</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Asus VivoBook 15</h4><div class="price">$499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Asus ROG Zephyrus G14</h4><div class="price">$1,599</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>MSI Stealth 16</h4><div class="price">$1,799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Acer Aspire 5</h4><div class="price">$499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Acer Swift Go 14</h4><div class="price">$799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Microsoft Surface Laptop 5</h4><div class="price">$1,299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💻</div><div class="info"><h4>Huawei MateBook X Pro</h4><div class="price">$1,199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+    </div>
+  </div>
+
+  <!-- TABLETS - 15 items -->
+  <div class="category-section" id="tablets">
+    <h2>📟 Tablets</h2>
+    <div class="product-grid">
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Apple iPad Pro 12.9" M2</h4><div class="price">$1,099</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Apple iPad Pro 11" M2</h4><div class="price">$799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Apple iPad Air (5th Gen)</h4><div class="price">$599</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Apple iPad (10th Gen)</h4><div class="price">$449</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Apple iPad Mini (6th Gen)</h4><div class="price">$499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Samsung Galaxy Tab S9 Ultra</h4><div class="price">$1,199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Samsung Galaxy Tab S9+</h4><div class="price">$899</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Samsung Galaxy Tab S9</h4><div class="price">$699</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Samsung Galaxy Tab A9+</h4><div class="price">$349</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Lenovo Tab P12 Pro</h4><div class="price">$599</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Lenovo Tab M10 Plus</h4><div class="price">$199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Microsoft Surface Pro 9</h4><div class="price">$1,299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Huawei MatePad Pro 12.6"</h4><div class="price">$699</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Xiaomi Pad 6 Pro</h4><div class="price">$499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📟</div><div class="info"><h4>Amazon Fire HD 10</h4><div class="price">$149</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+    </div>
+  </div>
+
+  <!-- HOME APPLIANCES - 15 items -->
+  <div class="category-section" id="appliances">
+    <h2>🏠 Home Appliances</h2>
+    <div class="product-grid">
+      <div class="product-card"><div class="img">🌡️</div><div class="info"><h4>LG Smart AC 18000 BTU</h4><div class="price">$699</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🌡️</div><div class="info"><h4>Samsung Split AC 12000 BTU</h4><div class="price">$549</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🫧</div><div class="info"><h4>LG Front Load Washer 8kg</h4><div class="price">$799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🫧</div><div class="info"><h4>Samsung WashTower Combo</h4><div class="price">$1,299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">❄️</div><div class="info"><h4>Samsung Double Door Fridge</h4><div class="price">$899</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">❄️</div><div class="info"><h4>LG Side-by-Side Fridge</h4><div class="price">$1,099</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📺</div><div class="info"><h4>Samsung 55" QLED 4K TV</h4><div class="price">$799</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📺</div><div class="info"><h4>LG 65" OLED 4K TV</h4><div class="price">$1,499</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📺</div><div class="info"><h4>Sony 50" Bravia XR TV</h4><div class="price">$999</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🍳</div><div class="info"><h4>Philips Air Fryer 5.6L</h4><div class="price">$199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🍳</div><div class="info"><h4>Instant Pot Duo 7-in-1</h4><div class="price">$129</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🧹</div><div class="info"><h4>Dyson V15 Detect Vacuum</h4><div class="price">$749</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🧹</div><div class="info"><h4>Roomba i7+ Robot Vacuum</h4><div class="price">$599</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">☕</div><div class="info"><h4>Nespresso Vertuo Next</h4><div class="price">$179</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🔊</div><div class="info"><h4>Sonos Era 300 Speaker</h4><div class="price">$449</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+    </div>
+  </div>
+
+  <!-- EDUCATIONAL DEVICES - 12 items -->
+  <div class="category-section" id="educational">
+    <h2>🎓 Educational Devices</h2>
+    <div class="product-grid">
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Kindle Paperwhite</h4><div class="price">$139</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Kindle Scribe (Writing Tablet)</h4><div class="price">$339</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Wacom Intuos Drawing Tablet</h4><div class="price">$199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Texas Instruments TI-84</h4><div class="price">$119</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Casio fx-991CW Calculator</h4><div class="price">$59</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Raspberry Pi 5 Kit</h4><div class="price">$149</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Chromebook Lenovo 11"</h4><div class="price">$299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>reMarkable 2 Paper Tablet</h4><div class="price">$299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Osmo Genius Starter Kit</h4><div class="price">$99</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Sphero BOLT Robot Ball</h4><div class="price">$149</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>LEGO Mindstorms Robot</h4><div class="price">$349</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎓</div><div class="info"><h4>Epson EB-E01 Projector</h4><div class="price">$449</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+    </div>
+  </div>
+
+  <!-- ACCESSORIES - 15 items -->
+  <div class="category-section" id="accessories">
+    <h2>🔌 Accessories</h2>
+    <div class="product-grid">
+      <div class="product-card"><div class="img">🎧</div><div class="info"><h4>Sony WH-1000XM5 Headphones</h4><div class="price">$299</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎧</div><div class="info"><h4>Apple AirPods Pro 2</h4><div class="price">$249</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎧</div><div class="info"><h4>Samsung Galaxy Buds3 Pro</h4><div class="price">$199</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🔋</div><div class="info"><h4>Anker 20000mAh Power Bank</h4><div class="price">$59</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🔋</div><div class="info"><h4>Baseus 65W GaN Charger</h4><div class="price">$39</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">⌨️</div><div class="info"><h4>Logitech MX Keys Keyboard</h4><div class="price">$109</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🖱️</div><div class="info"><h4>Logitech MX Master 3S Mouse</h4><div class="price">$99</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🖥️</div><div class="info"><h4>Samsung 27" Monitor 4K</h4><div class="price">$399</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📷</div><div class="info"><h4>Logitech C920 Webcam HD</h4><div class="price">$79</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🔌</div><div class="info"><h4>TP-Link Wi-Fi 6 Router</h4><div class="price">$129</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💾</div><div class="info"><h4>Samsung T7 Portable SSD 1TB</h4><div class="price">$109</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">💾</div><div class="info"><h4>SanDisk 256GB USB Flash</h4><div class="price">$29</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">📱</div><div class="info"><h4>Spigen Phone Case (Universal)</h4><div class="price">$19</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🔌</div><div class="info"><h4>Anker USB-C Cable 2m</h4><div class="price">$15</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+      <div class="product-card"><div class="img">🎮</div><div class="info"><h4>Xbox Wireless Controller</h4><div class="price">$59</div><a href="index.html#contact" class="buy">Order Now</a></div></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 <span>WebiNet</span>. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function showCategory(id) {
+      document.querySelectorAll('.category-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
